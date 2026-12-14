@@ -1,0 +1,491 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0366047E1EAD5CC5EA2D8838 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63AD1C73BF9007CBC861C865 /* SettingsView.swift */; };
+		16C79EEDA8E10515FA4D6EAB /* DocumentPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925C16E6DB0029A1A5A5F91F /* DocumentPanel.swift */; };
+		25A8C16D065237D5EA9DFFCE /* PrintService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637F9DDDFBE8902655D824D6 /* PrintService.swift */; };
+		266107531179891E43979376 /* DuplexPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8587C9E228B860E54E4B6FB5 /* DuplexPlan.swift */; };
+		2B7430678DF68B370C59693F /* StepsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85062C76642393F61A340AED /* StepsPanel.swift */; };
+		394E9957B411D6FF6BD10C3E /* PrinterChooser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6BDB493DA6D3C71FCC797C /* PrinterChooser.swift */; };
+		43C27E57D44B7081D5D89E0B /* Illustrations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A475E7785728CC4940F32E /* Illustrations.swift */; };
+		48A00AD2691FB4D30AB6EE3E /* DuplexHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539E675DD7DD56415DDCB6C2 /* DuplexHelperApp.swift */; };
+		58BA32D8DCAD4D68F9DD5AE4 /* TestPrintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37E870371B70897B53247DD /* TestPrintView.swift */; };
+		77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD75EF04067387E03A2836E /* ContentView.swift */; };
+		7C60D3AE04A4444D7DF5EB0E /* SidePDFBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 031848784371BA4802F10D71 /* SidePDFBuilder.swift */; };
+		7F5599A63A14EC084471379E /* DuplexPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BAA4652CA14A60ACFBC49C /* DuplexPlanTests.swift */; };
+		99A1AD1A7F426491479B22CA /* DocumentConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E6A90846E2E35481F3CD0A /* DocumentConverter.swift */; };
+		B20563F92186107432B091DE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006D8DF4767BFE326696B165 /* Theme.swift */; };
+		C4F5B07F81EF656DD6891B9A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F01E262E25571DF9426B5C /* AppSettings.swift */; };
+		D7C397E51C3C1C5D86955C1A /* TestDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE20ABADDC49D89BB789E862 /* TestDocument.swift */; };
+		DB249DB9D0FF833647E29581 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 338732CD5868D2F725A8B2B9 /* Assets.xcassets */; };
+		DED1F4DD3989A1DF0DE3CCD9 /* PrinterAndPDFTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A2579DDE5D2094C9495FDBC /* PrinterAndPDFTests.swift */; };
+		DF2F2B695926773522C2B2D2 /* PDFRendering.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB25612EC12023C0F84546B3 /* PDFRendering.swift */; };
+		EAA7E0369B8506670E13E1A6 /* DuplexJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = A915703B14D6178B83F12AB8 /* DuplexJob.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		431387EB7262E1CFC79B125E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70;
+			remoteInfo = DuplexHelper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		006D8DF4767BFE326696B165 /* Theme.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		031848784371BA4802F10D71 /* SidePDFBuilder.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidePDFBuilder.swift; sourceTree = "<group>"; };
+		1DD75EF04067387E03A2836E /* ContentView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		22E6A90846E2E35481F3CD0A /* DocumentConverter.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentConverter.swift; sourceTree = "<group>"; };
+		338732CD5868D2F725A8B2B9 /* Assets.xcassets */ = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		38BAA4652CA14A60ACFBC49C /* DuplexPlanTests.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplexPlanTests.swift; sourceTree = "<group>"; };
+		539E675DD7DD56415DDCB6C2 /* DuplexHelperApp.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplexHelperApp.swift; sourceTree = "<group>"; };
+		5A2579DDE5D2094C9495FDBC /* PrinterAndPDFTests.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrinterAndPDFTests.swift; sourceTree = "<group>"; };
+		637F9DDDFBE8902655D824D6 /* PrintService.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintService.swift; sourceTree = "<group>"; };
+		63AD1C73BF9007CBC861C865 /* SettingsView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		69A475E7785728CC4940F32E /* Illustrations.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Illustrations.swift; sourceTree = "<group>"; };
+		84337AD8D27FCD69AF2C4FC2 /* Duplex Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Duplex Helper.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		85062C76642393F61A340AED /* StepsPanel.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsPanel.swift; sourceTree = "<group>"; };
+		8587C9E228B860E54E4B6FB5 /* DuplexPlan.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplexPlan.swift; sourceTree = "<group>"; };
+		925C16E6DB0029A1A5A5F91F /* DocumentPanel.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentPanel.swift; sourceTree = "<group>"; };
+		A915703B14D6178B83F12AB8 /* DuplexJob.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplexJob.swift; sourceTree = "<group>"; };
+		B0F01E262E25571DF9426B5C /* AppSettings.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		B5A2BEBE86215B3F6D160426 /* DuplexHelperTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DuplexHelperTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB25612EC12023C0F84546B3 /* PDFRendering.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFRendering.swift; sourceTree = "<group>"; };
+		BE20ABADDC49D89BB789E862 /* TestDocument.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDocument.swift; sourceTree = "<group>"; };
+		D37E870371B70897B53247DD /* TestPrintView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestPrintView.swift; sourceTree = "<group>"; };
+		FF6BDB493DA6D3C71FCC797C /* PrinterChooser.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrinterChooser.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		237C8FE8E00B991FF2E8303A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6ED565FB06CE276B3084FF57 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13CB9448904D13D14C47BDD4 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				B0F01E262E25571DF9426B5C /* AppSettings.swift */,
+				A915703B14D6178B83F12AB8 /* DuplexJob.swift */,
+				8587C9E228B860E54E4B6FB5 /* DuplexPlan.swift */,
+				FF6BDB493DA6D3C71FCC797C /* PrinterChooser.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		38DF21AEF4612506D6BE5CBE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1DD75EF04067387E03A2836E /* ContentView.swift */,
+				925C16E6DB0029A1A5A5F91F /* DocumentPanel.swift */,
+				69A475E7785728CC4940F32E /* Illustrations.swift */,
+				63AD1C73BF9007CBC861C865 /* SettingsView.swift */,
+				85062C76642393F61A340AED /* StepsPanel.swift */,
+				D37E870371B70897B53247DD /* TestPrintView.swift */,
+				006D8DF4767BFE326696B165 /* Theme.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				82CF2A43A7100F086D7FCFDD /* DuplexHelper */,
+				5FE9DAAE4AFDF94C5A932CE3 /* DuplexHelperTests */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84337AD8D27FCD69AF2C4FC2 /* Duplex Helper.app */,
+				B5A2BEBE86215B3F6D160426 /* DuplexHelperTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5FE9DAAE4AFDF94C5A932CE3 /* DuplexHelperTests */ = {
+			isa = PBXGroup;
+			children = (
+				38BAA4652CA14A60ACFBC49C /* DuplexPlanTests.swift */,
+				5A2579DDE5D2094C9495FDBC /* PrinterAndPDFTests.swift */,
+			);
+			path = DuplexHelperTests;
+			sourceTree = "<group>";
+		};
+		609874F33224C0C09F1FEE42 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				22E6A90846E2E35481F3CD0A /* DocumentConverter.swift */,
+				BB25612EC12023C0F84546B3 /* PDFRendering.swift */,
+				637F9DDDFBE8902655D824D6 /* PrintService.swift */,
+				031848784371BA4802F10D71 /* SidePDFBuilder.swift */,
+				BE20ABADDC49D89BB789E862 /* TestDocument.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		82CF2A43A7100F086D7FCFDD /* DuplexHelper */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				13CB9448904D13D14C47BDD4 /* Model */,
+				609874F33224C0C09F1FEE42 /* Services */,
+				38DF21AEF4612506D6BE5CBE /* Views */,
+				338732CD5868D2F725A8B2B9 /* Assets.xcassets */,
+			);
+			path = DuplexHelper;
+			sourceTree = "<group>";
+		};
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				539E675DD7DD56415DDCB6C2 /* DuplexHelperApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5DED2D04DB49D4091162647E /* DuplexHelperTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AAB79A0ABFEC0902008DA4C /* Build configuration list for PBXNativeTarget "DuplexHelperTests" */;
+			buildPhases = (
+				1338E5A65EE2513619260459 /* Sources */,
+				237C8FE8E00B991FF2E8303A /* Frameworks */,
+				E935E3FA1A5F73AA23CE3A8F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2254342BECCEAFBD04538E0A /* PBXTargetDependency */,
+			);
+			name = DuplexHelperTests;
+			productName = DuplexHelperTests;
+			productReference = B5A2BEBE86215B3F6D160426 /* DuplexHelperTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E3435DDA2687639586BF0B70 /* DuplexHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C70ECFBD8D7458647A834BB4 /* Build configuration list for PBXNativeTarget "DuplexHelper" */;
+			buildPhases = (
+				9E0985E307320B1CB5060330 /* Sources */,
+				6ED565FB06CE276B3084FF57 /* Frameworks */,
+				2BC36FEBEEA35C56FA6EFA91 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuplexHelper;
+			productName = DuplexHelper;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* Duplex Helper.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E3435DDA2687639586BF0B70 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					5DED2D04DB49D4091162647E = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E3435DDA2687639586BF0B70;
+					};
+				};
+			};
+			buildConfigurationList = A1387741CC744F67102A23EF /* Build configuration list for PBXProject "DuplexHelper" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* DuplexHelper */,
+				5DED2D04DB49D4091162647E /* DuplexHelperTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2BC36FEBEEA35C56FA6EFA91 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB249DB9D0FF833647E29581 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E935E3FA1A5F73AA23CE3A8F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1338E5A65EE2513619260459 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F5599A63A14EC084471379E /* DuplexPlanTests.swift in Sources */,
+				DED1F4DD3989A1DF0DE3CCD9 /* PrinterAndPDFTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E0985E307320B1CB5060330 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48A00AD2691FB4D30AB6EE3E /* DuplexHelperApp.swift in Sources */,
+				C4F5B07F81EF656DD6891B9A /* AppSettings.swift in Sources */,
+				EAA7E0369B8506670E13E1A6 /* DuplexJob.swift in Sources */,
+				266107531179891E43979376 /* DuplexPlan.swift in Sources */,
+				394E9957B411D6FF6BD10C3E /* PrinterChooser.swift in Sources */,
+				99A1AD1A7F426491479B22CA /* DocumentConverter.swift in Sources */,
+				DF2F2B695926773522C2B2D2 /* PDFRendering.swift in Sources */,
+				25A8C16D065237D5EA9DFFCE /* PrintService.swift in Sources */,
+				7C60D3AE04A4444D7DF5EB0E /* SidePDFBuilder.swift in Sources */,
+				D7C397E51C3C1C5D86955C1A /* TestDocument.swift in Sources */,
+				77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */,
+				16C79EEDA8E10515FA4D6EAB /* DocumentPanel.swift in Sources */,
+				43C27E57D44B7081D5D89E0B /* Illustrations.swift in Sources */,
+				0366047E1EAD5CC5EA2D8838 /* SettingsView.swift in Sources */,
+				2B7430678DF68B370C59693F /* StepsPanel.swift in Sources */,
+				58BA32D8DCAD4D68F9DD5AE4 /* TestPrintView.swift in Sources */,
+				B20563F92186107432B091DE /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2254342BECCEAFBD04538E0A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* DuplexHelper */;
+			targetProxy = 431387EB7262E1CFC79B125E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2C2FE1EB253F589BC1F470A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		504E402C907E157C184E4720 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.duplexhelper.DuplexHelperTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Duplex Helper.app/Contents/MacOS/Duplex Helper";
+			};
+			name = Release;
+		};
+		5093A29A1F0FE793BC0E2411 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.duplexhelper.DuplexHelperTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Duplex Helper.app/Contents/MacOS/Duplex Helper";
+			};
+			name = Debug;
+		};
+		964F5BEA9098F903EDD1CC36 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Duplex Helper";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.duplexhelper.DuplexHelper;
+				PRODUCT_MODULE_NAME = DuplexHelper;
+				PRODUCT_NAME = "Duplex Helper";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		F521E9D87E41F5E3B102ED50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		F9A0C72CA43DAF1D0170D853 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Duplex Helper";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.duplexhelper.DuplexHelper;
+				PRODUCT_MODULE_NAME = DuplexHelper;
+				PRODUCT_NAME = "Duplex Helper";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1AAB79A0ABFEC0902008DA4C /* Build configuration list for PBXNativeTarget "DuplexHelperTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5093A29A1F0FE793BC0E2411 /* Debug */,
+				504E402C907E157C184E4720 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1387741CC744F67102A23EF /* Build configuration list for PBXProject "DuplexHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C2FE1EB253F589BC1F470A2 /* Debug */,
+				F521E9D87E41F5E3B102ED50 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C70ECFBD8D7458647A834BB4 /* Build configuration list for PBXNativeTarget "DuplexHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9A0C72CA43DAF1D0170D853 /* Debug */,
+				964F5BEA9098F903EDD1CC36 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
