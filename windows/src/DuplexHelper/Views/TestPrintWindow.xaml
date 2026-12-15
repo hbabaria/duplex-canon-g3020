@@ -1,0 +1,42 @@
+<Window x:Class="DuplexHelper.Views.TestPrintWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:DuplexHelper.Controls"
+        Title="Start with a test print" Width="700" Height="760" FontSize="15"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResizeWithGrip">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Padding="20" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+            <DockPanel>
+                <Button Content="Not Now" IsCancel="True" Padding="18,8" Click="OnClose" />
+                <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Style="{StaticResource BigButton}" Background="{StaticResource BlueBrush}"
+                        MinWidth="220" IsDefault="True" Click="OnUseTestPrint">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE749;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <TextBlock Text="Use Test Print" />
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="28">
+                <DockPanel Margin="0,0,0,20">
+                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE73E;" FontSize="44" Foreground="{StaticResource BlueBrush}" Margin="0,0,16,0" />
+                    <StackPanel>
+                        <TextBlock Text="Start with a test print" FontSize="30" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource Secondary}" FontSize="17" Margin="0,6,0,0"
+                                   Text="Canon doesn't say exactly how the G3020 feeds and stacks paper. This 4-page test on 2 sheets shows how yours does it, so your real documents come out right." />
+                    </StackPanel>
+                </DockPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20" x:Name="SheetsPreview" />
+
+                <TextBlock Text="How it works" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                <TextBlock Style="{StaticResource Body}" Text="1.  Click Use Test Print below." />
+                <TextBlock Style="{StaticResource Body}" Text="2.  Follow steps 1, 2 and 3 on the right of the main window." />
+                <TextBlock Style="{StaticResource Body}" Text="3.  Hold each sheet up to the light and compare it with the list below." Margin="0,0,0,20" />
+
+                <c:TroubleshootingPanel />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

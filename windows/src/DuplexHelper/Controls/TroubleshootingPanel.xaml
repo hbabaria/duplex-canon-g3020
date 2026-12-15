@@ -1,0 +1,46 @@
+<UserControl x:Class="DuplexHelper.Controls.TroubleshootingPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- What the test result means and which setting fixes it. DataContext: MainViewModel. -->
+    <Border CornerRadius="16" Padding="18" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+        <StackPanel>
+            <TextBlock Text="Check the result" Style="{StaticResource SectionTitle}" />
+
+            <DockPanel Margin="0,0,0,14">
+                <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE930;" FontSize="22" Foreground="{StaticResource GreenBrush}" Margin="0,0,12,0" />
+                <StackPanel>
+                    <TextBlock Text="2 is behind 1, 4 is behind 3, all upright" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="Perfect. Your settings are right and you're ready to print." Style="{StaticResource Secondary}" />
+                </StackPanel>
+            </DockPanel>
+
+            <DockPanel Margin="0,0,0,14">
+                <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE8CB;" FontSize="22" Foreground="{StaticResource RedBrush}" Margin="0,0,12,0" />
+                <CheckBox DockPanel.Dock="Right" Content="Reverse side 2" IsChecked="{Binding ReverseSide2}" VerticalAlignment="Top" Margin="12,0,0,0" />
+                <StackPanel>
+                    <TextBlock Text="4 is behind 1" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="Side 2 came out in the wrong order. Turn on Reverse side 2." Style="{StaticResource Secondary}" />
+                </StackPanel>
+            </DockPanel>
+
+            <DockPanel Margin="0,0,0,14">
+                <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE7AD;" FontSize="22" Foreground="{StaticResource RedBrush}" Margin="0,0,12,0" />
+                <CheckBox DockPanel.Dock="Right" Content="Tops up" IsChecked="{Binding Side2TopsUp}" VerticalAlignment="Top" Margin="12,0,0,0" />
+                <StackPanel>
+                    <TextBlock Text="The backs are upside down" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="Load side 2 with the tops pointing up. Turn on Tops up and the flip instructions change to match." Style="{StaticResource Secondary}" />
+                </StackPanel>
+            </DockPanel>
+
+            <DockPanel Margin="0,0,0,14">
+                <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE7BA;" FontSize="22" Foreground="{StaticResource OrangeBrush}" Margin="0,0,12,0" />
+                <StackPanel>
+                    <TextBlock Text="Side 2 printed over side 1" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="The stack went back in facing the wrong way. When you reload it, the printed side must face away from you." Style="{StaticResource Secondary}" />
+                </StackPanel>
+            </DockPanel>
+
+            <TextBlock Text="After changing a setting, run the test again to make sure." Style="{StaticResource Secondary}" FontSize="13" />
+        </StackPanel>
+    </Border>
+</UserControl>

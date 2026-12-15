@@ -1,0 +1,381 @@
+<Window x:Class="DuplexHelper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:DuplexHelper.Controls"
+        xmlns:vm="clr-namespace:DuplexHelper.ViewModels"
+        Title="Duplex Helper"
+        Icon="Assets/DuplexHelper.ico"
+        Width="1240" Height="860" MinWidth="1000" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        FontSize="15"
+        AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="24,14" BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                Background="{DynamicResource LayerFillColorDefaultBrush}">
+            <DockPanel LastChildFill="False">
+                <Image DockPanel.Dock="Left" Source="Assets/AppIcon.png" Width="46" Height="46" Margin="0,0,14,0" />
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="Duplex Helper" FontSize="26" FontWeight="SemiBold" />
+                    <TextBlock Text="Print on both sides, one side at a time" Style="{StaticResource Secondary}" />
+                </StackPanel>
+
+                <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="14,8" Click="OnSettings" ToolTip="Paper handling and print options">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="Settings" />
+                    </StackPanel>
+                </Button>
+                <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="14,8" Click="OnTestPrint"
+                        ToolTip="Print a 4-page test to check how your printer handles paper">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE73E;" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="Test Print" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Printer picker -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding HasPrinters, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE749;" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ComboBox ItemsSource="{Binding Printers}" SelectedItem="{Binding SelectedPrinter}" MinWidth="240" MaxWidth="320"
+                              ToolTip="The printer to use. Duplex Helper remembers your choice." />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding NoPrinters, Converter={StaticResource BoolToVis}}">
+                    <Button Command="{Binding OpenPrinterSettingsCommand}" Padding="14,8" ToolTip="Opens Windows printer settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE7BA;" Foreground="{StaticResource OrangeBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="No printer found – add one…" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding RefreshPrintersCommand}" Padding="10,8" Margin="6,0,0,0" ToolTip="Look for printers again">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="440" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="500" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: the document -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24">
+                    <TextBlock Text="Your document" Style="{StaticResource SectionTitle}" />
+
+                    <!-- Empty: drop zone -->
+                    <Border Visibility="{Binding NoFiles, Converter={StaticResource BoolToVis}}" CornerRadius="20" Padding="36" MinHeight="380"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                        <Border.BorderBrush>
+                            <VisualBrush>
+                                <VisualBrush.Visual>
+                                    <Rectangle StrokeDashArray="5 4" Stroke="Gray" StrokeThickness="1.5" RadiusX="20" RadiusY="20" Width="400" Height="380" />
+                                </VisualBrush.Visual>
+                            </VisualBrush>
+                        </Border.BorderBrush>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" FontSize="60" Foreground="{StaticResource BlueBrush}" HorizontalAlignment="Center" />
+                            <TextBlock Text="Drop files here" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,8" />
+                            <TextBlock Style="{StaticResource Secondary}" FontSize="17" TextAlignment="Center"
+                                       Text="PDF, pictures, text, RTF, Word, Excel, PowerPoint, ODT or web pages. Add several files to print them as one job, in the order you add them." />
+                            <TextBlock Style="{StaticResource Secondary}" TextAlignment="Center" Margin="0,8,0,0" FontSize="13"
+                                       Text="Office files need Microsoft Office or LibreOffice installed." />
+                            <Button Style="{StaticResource BigButton}" Background="{StaticResource BlueBrush}" Command="{Binding ChooseFilesCommand}"
+                                    HorizontalAlignment="Center" MinWidth="240" Margin="0,22,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8E5;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Choose Files…" />
+                                </StackPanel>
+                            </Button>
+                            <TextBlock HorizontalAlignment="Center">
+                                <Hyperlink Command="{Binding LoadTestCommand}">Or load the 4-page test print</Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Files, summary and sheet map -->
+                    <StackPanel Visibility="{Binding HasFiles, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl ItemsSource="{Binding Files}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:FileItem}">
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="SemiBold" Width="26" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Padding="8,4" Margin="4,0,0,0" ToolTip="Move up"
+                                                        Visibility="{Binding DataContext.ShowMoveButtons, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"
+                                                        Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE70E;" />
+                                                </Button>
+                                                <Button Padding="8,4" Margin="4,0,0,0" ToolTip="Move down"
+                                                        Visibility="{Binding DataContext.ShowMoveButtons, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"
+                                                        Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE70D;" />
+                                                </Button>
+                                                <Button Padding="8,4" Margin="4,0,0,0" ToolTip="Remove"
+                                                        Command="{Binding DataContext.RemoveFileCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE711;" />
+                                                </Button>
+                                            </StackPanel>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding PagesText}" Style="{StaticResource Secondary}" FontSize="13" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <DockPanel Margin="0,4,0,20">
+                            <Button Command="{Binding ChooseFilesCommand}" Padding="14,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Add Files…" />
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding ClearCommand}" Content="Clear" Padding="14,8" Margin="8,0,0,0" />
+                            <TextBlock Text="Tip: drop more files anywhere here" Style="{StaticResource Secondary}" FontSize="13"
+                                       VerticalAlignment="Center" HorizontalAlignment="Right" />
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <StackPanel Margin="0,0,40,0">
+                                <TextBlock Text="{Binding PageCountText}" FontSize="44" FontWeight="Bold" />
+                                <TextBlock Text="{Binding PageCountLabel}" Style="{StaticResource Secondary}" FontSize="17" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{Binding SheetCountText}" FontSize="44" FontWeight="Bold" />
+                                <TextBlock Text="{Binding SheetCountLabel}" Style="{StaticResource Secondary}" FontSize="17" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <ItemsControl ItemsSource="{Binding Notes}" Margin="0,0,0,8">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:NoteItem}">
+                                    <Border CornerRadius="12" Padding="12" Margin="0,0,0,8">
+                                        <Border.Background>
+                                            <SolidColorBrush Color="{Binding Color.Color}" Opacity="0.15" />
+                                        </Border.Background>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="18"
+                                                       Foreground="{Binding Color}" Margin="0,2,10,0" />
+                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="15" />
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Margin="0,0,0,16" Visibility="{Binding IsTestDocument, Converter={StaticResource BoolToVis}}">
+                            <Hyperlink Click="OnTestPrint">How to check the test print</Hyperlink>
+                        </TextBlock>
+
+                        <DockPanel Margin="0,8,0,12">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border BorderBrush="{StaticResource BlueBrush}" BorderThickness="3" CornerRadius="3" Width="14" Height="18" Margin="0,0,6,0" />
+                                <TextBlock Text="Front (side 1)" Style="{StaticResource Secondary}" Margin="0,0,16,0" />
+                                <Border BorderBrush="{StaticResource YellowBrush}" BorderThickness="3" CornerRadius="3" Width="14" Height="18" Margin="0,0,6,0" />
+                                <TextBlock Text="Back (side 2)" Style="{StaticResource Secondary}" />
+                            </StackPanel>
+                            <TextBlock Text="Sheet map" Style="{StaticResource SectionTitle}" Margin="0" />
+                        </DockPanel>
+
+                        <ItemsControl ItemsSource="{Binding Sheets}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:SheetItem}">
+                                    <Border Style="{StaticResource Card}" Margin="0,0,16,16" Padding="14">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,0,0,10" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <ContentControl Content="{Binding Front}" Margin="0,0,12,0" />
+                                                <ContentControl Content="{Binding Back}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                            <ItemsControl.Resources>
+                                <DataTemplate DataType="{x:Type vm:ThumbItem}">
+                                    <StackPanel>
+                                        <Grid Width="88" Height="124">
+                                            <Border Background="White" CornerRadius="4" />
+                                            <Image Source="{Binding Image}" Margin="3" Stretch="Uniform" />
+                                            <TextBlock Text="{Binding Placeholder}" Foreground="Gray" FontSize="12" TextAlignment="Center"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Border BorderBrush="{Binding Border}" BorderThickness="3" CornerRadius="4" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding Caption}" Style="{StaticResource Secondary}" FontSize="12" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.Resources>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Rectangle Grid.Column="1" Width="1" Fill="{DynamicResource CardStrokeColorDefaultBrush}" />
+
+            <!-- Right: the steps -->
+            <ScrollViewer Grid.Column="2" x:Name="StepsScroller" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20,24,24,24">
+                    <TextBlock Text="Print in three steps" Style="{StaticResource SectionTitle}" Margin="0,0,0,18" />
+
+                    <!-- Step 1 -->
+                    <c:StepBlock x:Name="Side1Block" Badge="1" Title="Print side 1" Step="Side1"
+                                 Accent="{StaticResource BlueBrush}" OnAccent="White"
+                                 State="{Binding Side1State}" IsAvailable="{Binding Side1Available}" Summary="{Binding Side1Summary}"
+                                 SelectCommand="{Binding GoToStepCommand}">
+                        <c:StepBlock.StepContent>
+                            <StackPanel>
+                                <DockPanel>
+                                    <c:PrinterIllustration DockPanel.Dock="Left" Accent="{StaticResource BlueBrush}" Label="1" Margin="0,0,16,0" />
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource Body}" Text="Put plain A4 paper in the rear tray, print side facing you." />
+                                        <TextBlock Style="{StaticResource Secondary}" FontSize="17" Margin="0,8,0,0" Text="{Binding Side1Detail}" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <Border CornerRadius="12" Padding="12" Margin="0,12,0,0" Background="#260070ED"
+                                        Visibility="{Binding ShowOnePageNote, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="Only one page, so there's no side 2 to print." TextWrapping="Wrap" />
+                                </Border>
+                                <Button Style="{StaticResource BigButton}" Background="{StaticResource BlueBrush}" Margin="0,16,0,0"
+                                        Command="{Binding PrintSide1Command}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE749;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Print Side 1" />
+                                    </StackPanel>
+                                </Button>
+                                <DockPanel Margin="0,12,0,0">
+                                    <CheckBox DockPanel.Dock="Right" Content="Show print dialog" IsChecked="{Binding ShowPrintDialog}" VerticalAlignment="Center" />
+                                    <Button Command="{Binding SaveSide1Command}" Content="Save Side 1 PDF…" Padding="14,8" HorizontalAlignment="Left" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding PrinterLabel}" Style="{StaticResource Secondary}" FontSize="13" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </c:StepBlock.StepContent>
+                    </c:StepBlock>
+
+                    <!-- Step 2 -->
+                    <c:StepBlock x:Name="FlipBlock" Badge="2" Title="Flip the stack" Step="Flip"
+                                 Accent="{StaticResource RedBrush}" OnAccent="White"
+                                 State="{Binding FlipState}" IsAvailable="{Binding FlipAvailable}" Summary="{Binding FlipSummary}"
+                                 SelectCommand="{Binding GoToStepCommand}">
+                        <c:StepBlock.StepContent>
+                            <StackPanel>
+                                <c:FlipIllustration TopsUp="{Binding Side2TopsUp}" Margin="0,4,0,12" />
+                                <ItemsControl ItemsSource="{Binding FlipInstructions}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" Style="{StaticResource Body}" Margin="0,0,0,8" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Border CornerRadius="12" Padding="12" Margin="0,6,0,0" Background="#26E3403D">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE7C9;" FontSize="18"
+                                                   Foreground="{StaticResource RedBrush}" Margin="0,2,10,0" />
+                                        <TextBlock Text="Quick check: the sheet nearest you is blank, with page 1 on its back." TextWrapping="Wrap" FontSize="15" />
+                                    </DockPanel>
+                                </Border>
+                                <Button Style="{StaticResource BigButton}" Background="{StaticResource RedBrush}" Margin="0,16,0,0"
+                                        Command="{Binding StackLoadedCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE74B;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="The stack is loaded" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </c:StepBlock.StepContent>
+                    </c:StepBlock>
+
+                    <!-- Step 3 -->
+                    <c:StepBlock x:Name="Side2Block" Badge="3" Title="Print side 2" Step="Side2"
+                                 Accent="{StaticResource YellowBrush}" OnAccent="Black"
+                                 State="{Binding Side2State}" IsAvailable="{Binding Side2Available}" Summary="{Binding Side2Summary}"
+                                 SelectCommand="{Binding GoToStepCommand}">
+                        <c:StepBlock.StepContent>
+                            <StackPanel>
+                                <DockPanel>
+                                    <c:PrinterIllustration DockPanel.Dock="Left" Accent="{StaticResource YellowBrush}" Label="2" Margin="0,0,16,0" />
+                                    <TextBlock Style="{StaticResource Body}" Text="{Binding Side2Detail}" />
+                                </DockPanel>
+                                <Border CornerRadius="12" Padding="12" Margin="0,12,0,0" Background="#26F08A00"
+                                        Visibility="{Binding RemoveLastSheet, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="{Binding CheckLastSheetText}" TextWrapping="Wrap" />
+                                </Border>
+                                <Button Style="{StaticResource BigButton}" Background="{StaticResource YellowBrush}" Foreground="Black" Margin="0,16,0,0"
+                                        Command="{Binding PrintSide2Command}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE749;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Print Side 2" />
+                                    </StackPanel>
+                                </Button>
+                                <DockPanel Margin="0,12,0,0">
+                                    <CheckBox DockPanel.Dock="Right" Content="Show print dialog" IsChecked="{Binding ShowPrintDialog}" VerticalAlignment="Center" />
+                                    <Button Command="{Binding SaveSide2Command}" Content="Save Side 2 PDF…" Padding="14,8" HorizontalAlignment="Left" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding PrinterLabel}" Style="{StaticResource Secondary}" FontSize="13" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </c:StepBlock.StepContent>
+                    </c:StepBlock>
+
+                    <!-- Done -->
+                    <c:StepBlock x:Name="DoneBlock" Badge="&#x2691;" Title="Done" Step="Done" IsLast="True"
+                                 Accent="{StaticResource GreenBrush}" OnAccent="White"
+                                 State="{Binding DoneState}" IsAvailable="{Binding DoneAvailable}" Summary="{Binding DoneSummary}"
+                                 SelectCommand="{Binding GoToStepCommand}">
+                        <c:StepBlock.StepContent>
+                            <StackPanel>
+                                <DockPanel>
+                                    <c:DoneIllustration DockPanel.Dock="Left" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="All done!" FontSize="26" FontWeight="SemiBold" />
+                                        <TextBlock Style="{StaticResource Body}" Text="{Binding DoneText}" Margin="0,6,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <c:TroubleshootingPanel Margin="0,16,0,0" Visibility="{Binding IsTestDocument, Converter={StaticResource BoolToVis}}" />
+                                <UniformGrid Columns="2" Margin="0,16,0,0">
+                                    <Button Style="{StaticResource BigButton}" Background="{StaticResource GreenBrush}" Margin="0,0,6,0"
+                                            Command="{Binding PrintAgainCommand}" Content="Print Again" />
+                                    <Button Style="{StaticResource BigButton}" Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="6,0,0,0"
+                                            Command="{Binding ClearCommand}" Content="New Document" />
+                                </UniformGrid>
+                            </StackPanel>
+                        </c:StepBlock.StepContent>
+                    </c:StepBlock>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Busy overlay -->
+        <Border Grid.Row="0" Grid.RowSpan="2" Background="#55000000"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+            <Border Style="{StaticResource Card}" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <ProgressBar IsIndeterminate="True" Width="220" Height="6" />
+                    <TextBlock Text="Working…" FontSize="17" HorizontalAlignment="Center" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

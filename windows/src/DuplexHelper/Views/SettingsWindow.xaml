@@ -1,0 +1,53 @@
+<Window x:Class="DuplexHelper.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Width="580" SizeToContent="Height" FontSize="15"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize">
+    <StackPanel Margin="24">
+        <TextBlock Text="Odd page counts" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+            <CheckBox IsChecked="{Binding AddBlankBack}">
+                <StackPanel>
+                    <TextBlock Text="Add a blank back for an odd page count" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource Secondary}" FontSize="13"
+                               Text="The last sheet goes through again, so the whole stack comes out together. When off, you take the last sheet out before printing side 2." />
+                </StackPanel>
+            </CheckBox>
+        </Border>
+
+        <TextBlock Text="Side 2 – use the test print to set these" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+            <StackPanel>
+                <CheckBox IsChecked="{Binding ReverseSide2}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Reverse the order of side 2" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource Secondary}" FontSize="13" Text="Turn on if the test print shows page 4 behind page 1." />
+                    </StackPanel>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Side2TopsUp}">
+                    <StackPanel>
+                        <TextBlock Text="Load side 2 with the tops pointing up" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource Secondary}" FontSize="13"
+                                   Text="Turn on if the test print shows the backs upside down. The flip instructions change to match." />
+                    </StackPanel>
+                </CheckBox>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="Printing" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+            <CheckBox IsChecked="{Binding ShowPrintDialog}">
+                <StackPanel>
+                    <TextBlock Text="Show the Windows print dialog" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource Secondary}" FontSize="13"
+                               Text="When off, each side goes straight to the selected printer: actual size, portrait, A4 plain paper, one-sided." />
+                </StackPanel>
+            </CheckBox>
+        </Border>
+
+        <DockPanel>
+            <Button Content="Reset to Defaults" Command="{Binding ResetSettingsCommand}" Padding="14,8" />
+            <Button Content="Done" IsDefault="True" IsCancel="True" Padding="24,8" HorizontalAlignment="Right" Click="OnDone" />
+        </DockPanel>
+    </StackPanel>
+</Window>

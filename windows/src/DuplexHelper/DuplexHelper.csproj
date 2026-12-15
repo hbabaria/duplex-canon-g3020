@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Lets the project build on non-Windows machines too (CI, checks). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>DuplexHelper</AssemblyName>
+    <RootNamespace>DuplexHelper</RootNamespace>
+    <Product>Duplex Helper</Product>
+    <AssemblyTitle>Duplex Helper</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\DuplexHelper.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF0001: the Fluent theme (light/dark) is marked experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\AppIcon.png" />
+    <Resource Include="Assets\DuplexHelper.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DuplexHelper.Core\DuplexHelper.Core.csproj" />
+  </ItemGroup>
+
+</Project>

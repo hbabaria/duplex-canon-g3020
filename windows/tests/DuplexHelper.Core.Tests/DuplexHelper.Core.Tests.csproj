@@ -1,0 +1,13 @@
+<Project Sdk="MSTest.Sdk/3.10.4">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DuplexHelper.Core\DuplexHelper.Core.csproj" />
+  </ItemGroup>
+
+</Project>
