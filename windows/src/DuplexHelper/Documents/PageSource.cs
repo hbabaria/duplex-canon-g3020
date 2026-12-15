@@ -19,6 +19,15 @@ public abstract class PageSource
     /// <summary>A visual of the whole page at its own size, for printing.</summary>
     public abstract Visual CreatePrintVisual();
 
+    /// <summary>
+    /// Does any slow work needed before <see cref="CreatePrintVisual"/> can run without waiting.
+    /// Must be awaited on the UI thread before printing or saving.
+    /// </summary>
+    public virtual Task PrepareAsync() => Task.CompletedTask;
+
+    /// <summary>A bitmap of the page on white, without blocking the UI thread.</summary>
+    public virtual Task<BitmapSource> RenderBitmapAsync(double dpi) => Task.FromResult(RenderBitmap(dpi));
+
     /// <summary>A bitmap of the page on white, at the given resolution.</summary>
     public virtual BitmapSource RenderBitmap(double dpi)
     {
@@ -49,15 +58,22 @@ public abstract class PageSource
     }
 }
 
-/// <summary>A page of a PDF, rendered by Windows' built-in PDF engine.</summary>
+/// <summary>
+/// A page of a PDF, rendered by Windows' built-in PDF engine. Rendering is asynchronous,
+/// so the print-quality image is made in <see cref="PrepareAsync"/> and kept as PNG.
+/// </summary>
 public sealed class PdfPageSource(PdfDocument document, uint index) : PageSource
 {
+    /// <summary>PDF pages print as 300 dpi images, the G3020's standard quality.</summary>
+    private const double PrintDpi = 300;
+
     private readonly PdfDocument _document = document; // keeps the document alive
     private readonly PdfPage _page = document.GetPage(index);
+    private byte[]? _printPng;
 
     public override Size Size => new(_page.Size.Width, _page.Size.Height);
 
-    public override BitmapSource RenderBitmap(double dpi)
+    private async Task<byte[]> RenderPngAsync(double dpi)
     {
         var size = Size;
         var options = new PdfPageRenderOptions
@@ -66,15 +82,39 @@ public sealed class PdfPageSource(PdfDocument document, uint index) : PageSource
             DestinationHeight = (uint)Math.Max(1, Math.Round(size.Height * dpi / 96)),
         };
         using var stream = new InMemoryRandomAccessStream();
-        _page.RenderToStreamAsync(stream, options).AsTask().GetAwaiter().GetResult();
+        await _page.RenderToStreamAsync(stream, options);
         stream.Seek(0);
-        var frame = BitmapFrame.Create(stream.AsStream(), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-        frame.Freeze();
-        return frame;
+        using var source = stream.AsStreamForRead();
+        using var copy = new MemoryStream();
+        await source.CopyToAsync(copy);
+        return copy.ToArray();
     }
 
-    /// <summary>PDF pages print as 300 dpi images, which is the G3020's standard quality.</summary>
-    public override Visual CreatePrintVisual() => ImageVisual(RenderBitmap(300), Size);
+    private static BitmapSource Decode(byte[] png, int? width = null)
+    {
+        var image = new BitmapImage();
+        image.BeginInit();
+        image.StreamSource = new MemoryStream(png);
+        image.CacheOption = BitmapCacheOption.OnLoad;
+        if (width is int w) image.DecodePixelWidth = w;
+        image.EndInit();
+        image.Freeze();
+        return image;
+    }
+
+    public override async Task PrepareAsync() => _printPng ??= await RenderPngAsync(PrintDpi);
+
+    public override async Task<BitmapSource> RenderBitmapAsync(double dpi) =>
+        _printPng is not null && dpi <= PrintDpi
+            ? Decode(_printPng, (int)Math.Max(1, Math.Round(Size.Width * dpi / 96)))
+            : Decode(await RenderPngAsync(dpi));
+
+    public override BitmapSource RenderBitmap(double dpi) =>
+        _printPng is not null
+            ? Decode(_printPng, dpi < PrintDpi ? (int)Math.Max(1, Math.Round(Size.Width * dpi / 96)) : null)
+            : throw new InvalidOperationException("Call PrepareAsync before rendering a PDF page synchronously.");
+
+    public override Visual CreatePrintVisual() => ImageVisual(RenderBitmap(PrintDpi), Size);
 
     public override string ToString() => $"PDF page {_page.Index + 1} of {_document.PageCount}";
 }

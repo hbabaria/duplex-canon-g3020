@@ -136,8 +136,8 @@ public sealed class MainViewModel : ObservableObject
         MoveDownCommand = new RelayCommand(p => { if (p is FileItem f) MoveFile(f, 1); }, p => p is FileItem f && f.Number < Files.Count);
         PrintSide1Command = new RelayCommand(async () => await PrintAsync(PrintSide.One), () => CanPrint);
         PrintSide2Command = new RelayCommand(async () => await PrintAsync(PrintSide.Two), () => CanPrint && Plan.NeedsSecondSide);
-        SaveSide1Command = new RelayCommand(() => Save(PrintSide.One), () => HasDocument);
-        SaveSide2Command = new RelayCommand(() => Save(PrintSide.Two), () => HasDocument && Plan.NeedsSecondSide);
+        SaveSide1Command = new RelayCommand(async () => await SaveAsync(PrintSide.One), () => HasDocument && !IsLoading);
+        SaveSide2Command = new RelayCommand(async () => await SaveAsync(PrintSide.Two), () => HasDocument && Plan.NeedsSecondSide && !IsLoading);
         StackLoadedCommand = new RelayCommand(() => CurrentStep = Step.Side2);
         PrintAgainCommand = new RelayCommand(() => CurrentStep = Step.Side1);
         GoToStepCommand = new RelayCommand(p => { if (p is Step s && IsAvailable(s)) CurrentStep = s; });
@@ -417,7 +417,7 @@ public sealed class MainViewModel : ObservableObject
             try
             {
                 var page = _pages[thumb.Page!.Value - 1];
-                thumb.Image = page.RenderBitmap(96 * 180 / page.Size.Width); // about 180 pixels wide
+                thumb.Image = await page.RenderBitmapAsync(96 * 180 / page.Size.Width); // about 180 pixels wide
             }
             catch (Exception)
             {
@@ -532,6 +532,7 @@ public sealed class MainViewModel : ObservableObject
         PrintOutcome outcome;
         try
         {
+            if (!await PrepareAsync(pages)) return;
             outcome = await PrintService.PrintAsync(pages, SelectedPrinter, ShowPrintDialog, $"{JobName} – side {(int)side}");
         }
         finally
@@ -558,7 +559,22 @@ public sealed class MainViewModel : ObservableObject
         }
     }
 
-    private void Save(PrintSide side)
+    /// <summary>Renders slow pages (PDF) ahead of printing or saving.</summary>
+    private async Task<bool> PrepareAsync(IReadOnlyList<PageSource> pages)
+    {
+        try
+        {
+            foreach (var page in pages.Distinct()) await page.PrepareAsync();
+            return true;
+        }
+        catch (Exception e)
+        {
+            ShowMessage("A page couldn't be prepared", $"Windows couldn't render a page of this document: {e.Message}", MessageBoxImage.Error);
+            return false;
+        }
+    }
+
+    private async Task SaveAsync(PrintSide side)
     {
         var pages = SidePages(side);
         if (pages is null) return;
@@ -571,6 +587,8 @@ public sealed class MainViewModel : ObservableObject
         if (dialog.ShowDialog(Owner) != true) return;
         try
         {
+            IsLoading = true;
+            if (!await PrepareAsync(pages)) return;
             Mouse.OverrideCursor = Cursors.Wait;
             PrintService.SavePdf(pages, dialog.FileName);
         }
@@ -581,6 +599,7 @@ public sealed class MainViewModel : ObservableObject
         finally
         {
             Mouse.OverrideCursor = null;
+            IsLoading = false;
         }
     }
 
