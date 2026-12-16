@@ -65,7 +65,7 @@ enum TestDocument {
         drawCentered("Sheet \(spec.sheet), \(spec.isFront ? "front" : "back")", top: 590, width: width,
                      font: .systemFont(ofSize: 40, weight: .bold), color: .black)
 
-        let step = spec.isFront ? "Printed in step 1 (side 1)" : "Printed in step 3 (side 2)"
+        let step = spec.isFront ? "Front of the sheet (odd page)" : "Back of the sheet (even page)"
         drawCentered(step, top: 652, width: width,
                      font: .systemFont(ofSize: 20, weight: .semibold), color: .darkGray)
         let hint = spec.isFront

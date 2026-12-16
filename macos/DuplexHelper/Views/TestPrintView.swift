@@ -93,7 +93,7 @@ struct TroubleshootingPanel: View {
 
             ResultRow(icon: "arrow.up.arrow.down.circle.fill", color: Brand.red,
                       title: "4 is behind 1",
-                      detail: "Side 2 came out in the wrong order. Turn on Reverse side 2.") {
+                      detail: "The backs came out in the wrong order. Turn on Reverse side 2.") {
                 Toggle("Reverse side 2", isOn: $settings.reverseSide2)
                     .toggleStyle(.switch)
             }
@@ -105,8 +105,15 @@ struct TroubleshootingPanel: View {
                     .toggleStyle(.switch)
             }
 
+            ResultRow(icon: "square.stack.3d.up.fill", color: Brand.blue,
+                      title: "Page 1 isn't on top of the finished stack",
+                      detail: "Your printer stacks pages differently. Switch Page 1 on top and run the test again.") {
+                Toggle("Page 1 on top", isOn: $settings.pageOneOnTop)
+                    .toggleStyle(.switch)
+            }
+
             ResultRow(icon: "exclamationmark.circle.fill", color: .orange,
-                      title: "Side 2 printed over side 1",
+                      title: "The second run printed over the first",
                       detail: "The stack went back in facing the wrong way. When you reload it, the printed side must face away from you.")
 
             Text("After changing a setting, run the test again to make sure.")

@@ -6,11 +6,19 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var settings = settings
         Form {
+            Section("Finished stack") {
+                Toggle(isOn: $settings.pageOneOnTop) {
+                    option("Finish with page 1 on top",
+                           "Prints the even pages first and the odd pages last, so the stack comes out in order with page 1 on top. Turn off to print the odd pages first.")
+                }
+            }
+
             Section("Odd page counts") {
                 Toggle(isOn: $settings.addBlankBack) {
                     option("Add a blank back for an odd page count",
-                           "The last sheet goes through again, so the whole stack comes out together. When off, you take the last sheet out before printing side 2.")
+                           "The last sheet goes through again, so the whole stack comes out together. When off, you take the last sheet out before printing side 2. Always on while Finish with page 1 on top is on.")
                 }
+                .disabled(settings.pageOneOnTop)
             }
 
             Section("Side 2 – use the test print to set these") {

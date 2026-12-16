@@ -195,10 +195,10 @@ If you used option A, just delete **DuplexHelper.exe**. Settings are kept in `%A
 
 1. **Add a document.** Drop files on the window or click **Choose Files…**. Several files are combined into one job, in the order you add them. You can reorder or remove them.
 2. **Check the sheet map.** Each card is one sheet of paper: the front (blue) and the back (yellow).
-3. **Step 1: Print side 1.** Put plain A4 paper in the rear tray, print side facing you. The odd pages (1, 3, 5 …) are printed.
+3. **Step 1: Print side 1.** Put plain A4 paper in the rear tray, print side facing you. On Mac the even pages (the backs) are printed first, last page first; on Windows the odd pages (1, 3, 5 …).
 4. **Step 2: Flip the stack.** Follow the animation and instructions, then click **The stack is loaded**.
-5. **Step 3: Print side 2.** The even pages (2, 4, 6 …) are printed on the backs.
-6. **Done.** If page 1 isn't on top, turn the stack over.
+5. **Step 3: Print side 2.** The other pages are printed on the other side. On Mac this is the odd pages, ending with page 1.
+6. **Done.** On Mac the stack comes out in order with page 1 on top. On Windows, turn the stack over if page 1 isn't on top.
 
 Printing uses actual size (no scaling), portrait, A4 plain paper. You can turn the print dialog on or off, or save each side as a PDF.
 
@@ -233,6 +233,7 @@ You can run the test again at any time with **Test Print** at the top of the win
 All settings are remembered.
 
 - **Add a blank back for an odd page count** (on): the last sheet goes through again, so the whole stack comes out together. When off, you take the last sheet out before side 2.
+- **Finish with page 1 on top** (Mac only, on): prints the even pages first and the odd pages last, so the finished stack is in order with page 1 on top and no sheets need turning. Turn off to print the odd pages first. While it's on, an odd page count always gets a blank back.
 - **Reverse the order of side 2** (off).
 - **Load side 2 with the tops pointing up** (off). The flip instructions and animation change to match.
 - **Show the print dialog** (on).

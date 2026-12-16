@@ -57,9 +57,9 @@ struct StepsPanel: View {
             return "Not needed for a one-page document"
         }
         switch step {
-        case .side1: return "The odd pages: 1, 3, 5 …"
+        case .side1: return plan.evenPagesFirst ? "The even pages: the backs" : "The odd pages: 1, 3, 5 …"
         case .flip: return "Turn the stack over and load it again"
-        case .side2: return "The even pages, on the backs"
+        case .side2: return plan.evenPagesFirst ? "The odd pages, ending with page 1" : "The even pages, on the backs"
         case .done: return "Check your pages"
         }
     }
@@ -218,8 +218,22 @@ struct StepContent: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Put plain A4 paper in the rear tray, print side facing you.")
                 if job.hasDocument {
-                    Text("Prints the odd pages \(DuplexPlan.describe(plan.side1)) on \(plan.side1.count.counted("sheet")).")
-                        .foregroundStyle(.secondary)
+                    Group {
+                        if plan.evenPagesFirst {
+                            Text("Prints the even pages \(DuplexPlan.describe(plan.firstRun.compactMap(\.pageNumber))) on \(plan.firstRun.count.counted("sheet")). These are the backs; the odd pages go on the other side in step 3, so the stack finishes with page 1 on top.")
+                            if plan.addsBlankPage {
+                                Text(plan.reverseSide2
+                                     ? "Ends with a blank page, the back of page \(plan.pageCount)."
+                                     : "Starts with a blank page, the back of page \(plan.pageCount).")
+                            }
+                            if plan.reverseSide2 {
+                                Text("In reverse order (Reverse side 2 is on).")
+                            }
+                        } else {
+                            Text("Prints the odd pages \(DuplexPlan.describe(plan.side1)) on \(plan.side1.count.counted("sheet")).")
+                        }
+                    }
+                    .foregroundStyle(.secondary)
                 } else {
                     Text("Add a document on the left first.")
                         .foregroundStyle(.secondary)
@@ -260,7 +274,7 @@ struct StepContent: View {
         .font(.title3)
 
         NoteView(systemImage: "hand.point.up.left.fill", color: Brand.red,
-                 text: "Quick check: the sheet nearest you is blank, with page 1 on its back.")
+                 text: quickCheck)
 
         Button {
             job.step = .side2
@@ -269,6 +283,16 @@ struct StepContent: View {
         }
         .buttonStyle(BigButtonStyle(color: Brand.red))
         .keyboardShortcut(.return, modifiers: .command)
+    }
+
+    /// What the sheet printed first (now nearest the user) should look like.
+    private var quickCheck: String {
+        switch plan.firstRun.first {
+        case .some(.page(let number)):
+            return "Quick check: the sheet nearest you is blank, with page \(number) on its back."
+        default:
+            return "Quick check: the sheet nearest you is blank on both sides."
+        }
     }
 
     private func instruction(_ number: Int, _ text: String) -> some View {
@@ -289,21 +313,29 @@ struct StepContent: View {
         HStack(alignment: .top, spacing: 16) {
             PrinterIllustration(accent: Brand.yellow, label: "2", paperFill: Brand.yellow.opacity(0.18))
             VStack(alignment: .leading, spacing: 8) {
-                Text("Prints the even pages \(DuplexPlan.describe(plan.side2.compactMap(\.pageNumber).sorted())) on the backs.")
-                Group {
-                    if plan.addsBlankPage {
-                        Text(plan.reverseSide2
-                             ? "Starts with a blank page, so the last sheet goes through too."
-                             : "Ends with a blank page, so the last sheet goes through too.")
-                    }
-                    if plan.reverseSide2 {
-                        Text("In reverse order (Reverse side 2 is on).")
-                    }
+                if plan.evenPagesFirst {
+                    Text("Prints the odd pages \(DuplexPlan.describe(plan.secondRun.compactMap(\.pageNumber))) on the fronts, ending with page 1.")
                     if settings.side2TopsUp {
                         Text("Stack loaded with the tops up (Tops up is on).")
+                            .foregroundStyle(.secondary)
                     }
+                } else {
+                    Text("Prints the even pages \(DuplexPlan.describe(plan.side2.compactMap(\.pageNumber).sorted())) on the backs.")
+                    Group {
+                        if plan.addsBlankPage {
+                            Text(plan.reverseSide2
+                                 ? "Starts with a blank page, so the last sheet goes through too."
+                                 : "Ends with a blank page, so the last sheet goes through too.")
+                        }
+                        if plan.reverseSide2 {
+                            Text("In reverse order (Reverse side 2 is on).")
+                        }
+                        if settings.side2TopsUp {
+                            Text("Stack loaded with the tops up (Tops up is on).")
+                        }
+                    }
+                    .foregroundStyle(.secondary)
                 }
-                .foregroundStyle(.secondary)
             }
             .font(.title3)
             .fixedSize(horizontal: false, vertical: true)
@@ -324,9 +356,11 @@ struct StepContent: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("All done!")
                     .font(.title.weight(.bold))
-                Text(plan.needsSecondSide
-                     ? "Take the stack from the front tray. If page 1 isn't on top, turn the whole stack over."
-                     : "Take your page from the front tray.")
+                Text(!plan.needsSecondSide
+                     ? "Take your page from the front tray."
+                     : plan.evenPagesFirst
+                     ? "Take the stack from the front tray. Page 1 should be on top, with the pages in order."
+                     : "Take the stack from the front tray. If page 1 isn't on top, turn the whole stack over.")
                     .font(.title3)
                     .fixedSize(horizontal: false, vertical: true)
             }

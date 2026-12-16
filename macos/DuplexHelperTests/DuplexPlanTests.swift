@@ -152,6 +152,82 @@ final class DuplexPlanTests: XCTestCase {
         }
     }
 
+    // MARK: - Page 1 on top
+
+    func testPageOneOnTopPrintsEvensFirstAndEndsWithPageOne() {
+        let plan = DuplexPlan(pageCount: 6, pageOneOnTop: true)
+        XCTAssertEqual(plan.firstRun, [.page(6), .page(4), .page(2)])
+        XCTAssertEqual(plan.secondRun, [.page(5), .page(3), .page(1)])
+        XCTAssertTrue(plan.evenPagesFirst)
+    }
+
+    func testPageOneOnTopReversed() {
+        let plan = DuplexPlan(pageCount: 6, reverseSide2: true, pageOneOnTop: true)
+        XCTAssertEqual(plan.firstRun, [.page(2), .page(4), .page(6)])
+        XCTAssertEqual(plan.secondRun, [.page(5), .page(3), .page(1)])
+    }
+
+    func testPageOneOnTopOddCountAlwaysAddsBlank() {
+        for blank in [true, false] {
+            let plan = DuplexPlan(pageCount: 5, addBlankBack: blank, pageOneOnTop: true)
+            XCTAssertEqual(plan.firstRun, [.blank, .page(4), .page(2)])
+            XCTAssertEqual(plan.secondRun, [.page(5), .page(3), .page(1)])
+            XCTAssertTrue(plan.addsBlankPage)
+            XCTAssertFalse(plan.removeLastSheetBeforeSide2)
+        }
+    }
+
+    func testPageOneOnTopSinglePage() {
+        let plan = DuplexPlan(pageCount: 1, pageOneOnTop: true)
+        XCTAssertFalse(plan.evenPagesFirst)
+        XCTAssertEqual(plan.firstRun, [.page(1)])
+        XCTAssertEqual(plan.secondRun, [])
+    }
+
+    func testClassicRunsMatchSides() {
+        let plan = DuplexPlan(pageCount: 5, reverseSide2: true)
+        XCTAssertEqual(plan.firstRun, [.page(1), .page(3), .page(5)])
+        XCTAssertEqual(plan.secondRun, plan.side2)
+    }
+
+    /// Whatever the settings, the n-th page of the second run lands on the sheet
+    /// that took the n-th page of the first run (or the mirror image when
+    /// Reverse side 2 is on), so each page must share a sheet with its partner.
+    func testRunsPairUpOnTheSameSheets() {
+        func sheet(_ slot: SideSlot, pageCount: Int) -> Int? {
+            if case .page(let n) = slot { return (n + 1) / 2 }
+            return (pageCount + 1) / 2 // a blank page backs the last sheet
+        }
+        for count in 2...30 {
+            for blank in [true, false] {
+                for reverse in [true, false] {
+                    for onTop in [true, false] {
+                        let plan = DuplexPlan(pageCount: count, addBlankBack: blank,
+                                              reverseSide2: reverse, pageOneOnTop: onTop)
+                        let first = plan.firstRun
+                        let second = plan.secondRun
+                        let label = "pages \(count), blank \(blank), reverse \(reverse), on top \(onTop)"
+                        if plan.removeLastSheetBeforeSide2 {
+                            XCTAssertEqual(second.count, first.count - 1, label)
+                        } else {
+                            XCTAssertEqual(second.count, first.count, label)
+                        }
+                        for (index, slot) in second.enumerated() {
+                            let partner = reverse ? second.count - 1 - index : index
+                            XCTAssertEqual(sheet(slot, pageCount: count), sheet(first[partner], pageCount: count), label)
+                        }
+                        let printed = (first + second).compactMap { slot -> Int? in
+                            if case .page(let n) = slot { return n }
+                            return nil
+                        }
+                        XCTAssertEqual(printed.sorted(), Array(1...count), label)
+                        if onTop { XCTAssertEqual(second.last, .page(1), label) }
+                    }
+                }
+            }
+        }
+    }
+
     func testDescribe() {
         XCTAssertEqual(DuplexPlan.describe([1, 3, 5]), "1, 3, 5")
         XCTAssertEqual(DuplexPlan.describe([1, 3, 5, 7, 9, 11, 13]), "1, 3, 5 … 13")

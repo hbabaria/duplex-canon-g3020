@@ -70,7 +70,8 @@ final class DuplexJob {
     func plan(for settings: AppSettings) -> DuplexPlan {
         DuplexPlan(pageCount: pageCount,
                    addBlankBack: settings.addBlankBack,
-                   reverseSide2: settings.reverseSide2)
+                   reverseSide2: settings.reverseSide2,
+                   pageOneOnTop: settings.pageOneOnTop)
     }
 
     // MARK: - Files
@@ -174,10 +175,10 @@ final class DuplexJob {
         let plan = plan(for: settings)
         switch side {
         case .one:
-            return SidePDFBuilder.build(from: document, slots: plan.side1.map { SideSlot.page($0) })
+            return SidePDFBuilder.build(from: document, slots: plan.firstRun)
         case .two:
             guard plan.needsSecondSide else { return nil }
-            return SidePDFBuilder.build(from: document, slots: plan.side2)
+            return SidePDFBuilder.build(from: document, slots: plan.secondRun)
         }
     }
 
@@ -218,9 +219,11 @@ final class DuplexJob {
         panel.allowedContentTypes = [.pdf]
         panel.canCreateDirectories = true
         panel.nameFieldStringValue = "\(jobName) – side \(side.number).pdf"
-        panel.message = side == .one
-            ? "Side 1: the odd pages (1, 3, 5 …)"
-            : "Side 2: the even pages (2, 4, 6 …), in print order"
+        let plan = plan(for: settings)
+        let odd = "the odd pages (1, 3, 5 …)"
+        let even = "the even pages (2, 4, 6 …)"
+        panel.message = "Step \(side == .one ? 1 : 3): "
+            + ((side == .one) != plan.evenPagesFirst ? odd : even) + ", in print order"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         if !pdf.write(to: url) {
             alert = AppAlert(title: "Couldn't save the PDF",
