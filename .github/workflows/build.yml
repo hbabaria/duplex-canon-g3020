@@ -39,17 +39,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { gh release create $env:GITHUB_REF_NAME --title "Duplex Helper $env:GITHUB_REF_NAME" --generate-notes }
           gh release upload $env:GITHUB_REF_NAME DuplexHelper-Windows-x64.zip --clobber
 
-  macos:
+  apple:
+    name: macos and ipados
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test
+      - name: Test Mac version
         run: xcodebuild test -project macos/DuplexHelper.xcodeproj -scheme DuplexHelper -destination 'platform=macOS'
-
-  ipados:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
       - name: Test on an iPad simulator
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
