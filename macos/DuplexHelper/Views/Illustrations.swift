@@ -1,4 +1,3 @@
-import AppKit
 import SwiftUI
 
 /// A sheet of paper, optionally with a big number and a "top" arrow.
