@@ -8,12 +8,21 @@ struct StepsPanel: View {
     @Binding var showTestPrint: Bool
 
     var body: some View {
-        let plan = job.plan(for: settings)
+        let plan = job.batchPlan(for: settings)
+        let batches = job.batchCount(settings: settings)
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     SectionTitle("Print in three steps", systemImage: "printer")
-                        .padding(.bottom, 18)
+                        .padding(.bottom, batches > 1 ? 10 : 18)
+                    if batches > 1 && job.hasDocument {
+                        NoteView(systemImage: "square.stack.3d.up.fill", color: Brand.blue,
+                                 text: "Batch \(job.batchesDone + 1) of \(batches): pages \(plan.firstPage)–\(plan.lastPage)."
+                                    + (settings.pageOneOnTop
+                                       ? " The last pages are printed first, so the finished pile ends up in order."
+                                       : ""))
+                            .padding(.bottom, 18)
+                    }
                     ForEach(Step.allCases) { step in
                         StepRow(step: step,
                                 state: state(of: step),
@@ -59,7 +68,7 @@ struct StepsPanel: View {
         switch step {
         case .side1: return plan.evenPagesFirst ? "The even pages: the backs" : "The odd pages: 1, 3, 5 …"
         case .flip: return "Turn the stack over and load it again"
-        case .side2: return plan.evenPagesFirst ? "The odd pages, ending with page 1" : "The even pages, on the backs"
+        case .side2: return plan.evenPagesFirst ? "The odd pages, ending with page \(plan.firstPage)" : "The even pages, on the backs"
         case .done: return "Check your pages"
         }
     }
@@ -220,11 +229,11 @@ struct StepContent: View {
                 if job.hasDocument {
                     Group {
                         if plan.evenPagesFirst {
-                            Text("Prints the even pages \(DuplexPlan.describe(plan.firstRun.compactMap(\.pageNumber))) on \(plan.firstRun.count.counted("sheet")). These are the backs; the odd pages go on the other side in step 3, so the stack finishes with page 1 on top.")
+                            Text("Prints the even pages \(DuplexPlan.describe(plan.firstRun.compactMap(\.pageNumber))) on \(plan.firstRun.count.counted("sheet")). These are the backs; the odd pages go on the other side in step 3, so the stack finishes with page \(plan.firstPage) on top.")
                             if plan.addsBlankPage {
                                 Text(plan.reverseSide2
-                                     ? "Ends with a blank page, the back of page \(plan.pageCount)."
-                                     : "Starts with a blank page, the back of page \(plan.pageCount).")
+                                     ? "Ends with a blank page, the back of page \(plan.lastPage)."
+                                     : "Starts with a blank page, the back of page \(plan.lastPage).")
                             }
                             if plan.reverseSide2 {
                                 Text("In reverse order (Reverse side 2 is on).")
@@ -259,7 +268,7 @@ struct StepContent: View {
         VStack(alignment: .leading, spacing: 10) {
             instruction(1, "Wait for the last sheet, then take the stack from the front tray. Keep the sheets in the same order.")
             if plan.removeLastSheetBeforeSide2 {
-                instruction(2, "Take out the sheet with page \(plan.pageCount) on it. It has no back, so it stays out.")
+                instruction(2, "Take out the sheet with page \(plan.lastPage) on it. It has no back, so it stays out.")
                     .foregroundStyle(.orange)
             }
             let offset = plan.removeLastSheetBeforeSide2 ? 1 : 0
@@ -275,6 +284,10 @@ struct StepContent: View {
 
         NoteView(systemImage: "hand.point.up.left.fill", color: Brand.red,
                  text: quickCheck)
+        if settings.reloadMark {
+            NoteView(systemImage: "arrowtriangle.up.fill", color: Brand.red,
+                     text: "Each printed page has a small grey arrow in one corner, pointing at its top edge. Before loading, peek at the back of the stack: the arrows should point \(settings.side2TopsUp ? "up" : "down").")
+        }
 
         Button {
             job.step = .side2
@@ -314,7 +327,7 @@ struct StepContent: View {
             PrinterIllustration(accent: Brand.yellow, label: "2", paperFill: Brand.yellow.opacity(0.18))
             VStack(alignment: .leading, spacing: 8) {
                 if plan.evenPagesFirst {
-                    Text("Prints the odd pages \(DuplexPlan.describe(plan.secondRun.compactMap(\.pageNumber))) on the fronts, ending with page 1.")
+                    Text("Prints the odd pages \(DuplexPlan.describe(plan.secondRun.compactMap(\.pageNumber))) on the fronts, ending with page \(plan.firstPage).")
                     if settings.side2TopsUp {
                         Text("Stack loaded with the tops up (Tops up is on).")
                             .foregroundStyle(.secondary)
@@ -342,7 +355,7 @@ struct StepContent: View {
         }
         if plan.removeLastSheetBeforeSide2 {
             NoteView(systemImage: "exclamationmark.triangle.fill", color: .orange,
-                     text: "Make sure the sheet with page \(plan.pageCount) is out of the stack.")
+                     text: "Make sure the sheet with page \(plan.lastPage) is out of the stack.")
         }
         PrintControls(side: .two, step: .side2)
     }
@@ -351,16 +364,14 @@ struct StepContent: View {
 
     @ViewBuilder
     private var done: some View {
+        let batches = job.batchCount(settings: settings)
+        let moreBatches = job.hasMoreBatches(settings: settings)
         HStack(alignment: .center, spacing: 16) {
             DoneIllustration()
             VStack(alignment: .leading, spacing: 8) {
-                Text("All done!")
+                Text(moreBatches ? "Batch \(job.batchesDone + 1) of \(batches) done" : "All done!")
                     .font(.title.weight(.bold))
-                Text(!plan.needsSecondSide
-                     ? "Take your page from the front tray."
-                     : plan.evenPagesFirst
-                     ? "Take the stack from the front tray. Page 1 should be on top, with the pages in order."
-                     : "Take the stack from the front tray. If page 1 isn't on top, turn the whole stack over.")
+                Text(doneText(batches: batches, moreBatches: moreBatches))
                     .font(.title3)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -368,13 +379,23 @@ struct StepContent: View {
         if job.isTestDocument {
             TroubleshootingPanel()
         }
-        HStack(spacing: 12) {
+        if moreBatches {
             Button {
-                job.step = .side1
+                job.startNextBatch(settings: settings)
             } label: {
-                Label("Print Again", systemImage: "arrow.counterclockwise")
+                Label("Print Next Batch", systemImage: "arrow.right.circle.fill")
             }
             .buttonStyle(BigButtonStyle(color: Brand.green))
+            .keyboardShortcut(.return, modifiers: .command)
+        }
+        HStack(spacing: 12) {
+            Button {
+                job.restart()
+            } label: {
+                Label(batches > 1 ? "Start Over" : "Print Again", systemImage: "arrow.counterclockwise")
+            }
+            .buttonStyle(BigButtonStyle(color: moreBatches ? Color.secondary.opacity(0.35) : Brand.green,
+                                        textColor: moreBatches ? .primary : .white))
             Button {
                 job.clear()
             } label: {
@@ -382,6 +403,26 @@ struct StepContent: View {
             }
             .buttonStyle(BigButtonStyle(color: Color.secondary.opacity(0.35), textColor: .primary))
         }
+    }
+}
+
+extension StepContent {
+    func doneText(batches: Int, moreBatches: Bool) -> String {
+        if !plan.needsSecondSide && batches == 1 {
+            return "Take your page from the front tray."
+        }
+        guard plan.evenPagesFirst || !plan.needsSecondSide else {
+            return batches > 1
+                ? "Take the stack from the front tray and keep it separate from the other batches. Turn each batch over so its first page is on top, then stack them in order."
+                : "Take the stack from the front tray. If page 1 isn't on top, turn the whole stack over."
+        }
+        if batches == 1 {
+            return "Take the stack from the front tray. Page 1 is on top, with the pages in order."
+        }
+        if moreBatches {
+            return "Take the stack (pages \(plan.firstPage)–\(plan.lastPage)) from the front tray and put it face up on top of the finished pile. Then print the next batch."
+        }
+        return "Take the stack from the front tray and put it face up on top of the pile. Page 1 is now on top, with every page in order."
     }
 }
 

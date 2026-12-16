@@ -21,6 +21,21 @@ struct SettingsView: View {
                 .disabled(settings.pageOneOnTop)
             }
 
+            Section("Checks and long documents") {
+                Toggle(isOn: $settings.reloadMark) {
+                    option("Print a reload arrow",
+                           "Adds a small grey arrow in the top-left corner of the pages printed in step 1, so you can check the stack is turned the right way before step 3.")
+                }
+                Picker(selection: $settings.batchSheets) {
+                    ForEach(AppSettings.batchChoices, id: \.self) { sheets in
+                        Text(sheets == 0 ? "Never" : "\(sheets) sheets").tag(sheets)
+                    }
+                } label: {
+                    option("Print long documents in batches of",
+                           "A paper jam then only spoils one batch. Batches are printed last first, so the finished pile ends up in order.")
+                }
+            }
+
             Section("Side 2 – use the test print to set these") {
                 Toggle(isOn: $settings.reverseSide2) {
                     option("Reverse the order of side 2",

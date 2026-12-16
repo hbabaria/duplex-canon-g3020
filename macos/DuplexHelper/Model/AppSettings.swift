@@ -9,6 +9,8 @@ final class AppSettings {
         static let reverseSide2 = "reverseSide2"
         static let side2TopsUp = "side2TopsUp"
         static let pageOneOnTop = "pageOneOnTop"
+        static let reloadMark = "reloadMark"
+        static let batchSheets = "batchSheets"
         static let showPrintDialog = "showPrintDialog"
         static let printerName = "printerName"
         static let hasSeenWelcome = "hasSeenWelcome"
@@ -36,7 +38,19 @@ final class AppSettings {
         didSet { defaults.set(pageOneOnTop, forKey: Key.pageOneOnTop) }
     }
 
-    /// Show the macOS print dialog before each print (default on).
+    /// Print a small grey arrow on the pages of step 1, to check the reload (default on).
+    var reloadMark: Bool {
+        didSet { defaults.set(reloadMark, forKey: Key.reloadMark) }
+    }
+
+    /// Split long jobs into batches of this many sheets; 0 = never (default 20).
+    var batchSheets: Int {
+        didSet { defaults.set(batchSheets, forKey: Key.batchSheets) }
+    }
+
+    static let batchChoices = [0, 10, 20, 30, 50]
+
+    /// Show the macOS print dialog before each print (default off).
     var showPrintDialog: Bool {
         didSet { defaults.set(showPrintDialog, forKey: Key.showPrintDialog) }
     }
@@ -57,7 +71,9 @@ final class AppSettings {
         reverseSide2 = defaults.object(forKey: Key.reverseSide2) as? Bool ?? false
         side2TopsUp = defaults.object(forKey: Key.side2TopsUp) as? Bool ?? false
         pageOneOnTop = defaults.object(forKey: Key.pageOneOnTop) as? Bool ?? true
-        showPrintDialog = defaults.object(forKey: Key.showPrintDialog) as? Bool ?? true
+        reloadMark = defaults.object(forKey: Key.reloadMark) as? Bool ?? true
+        batchSheets = defaults.object(forKey: Key.batchSheets) as? Int ?? 20
+        showPrintDialog = defaults.object(forKey: Key.showPrintDialog) as? Bool ?? false
         printerName = defaults.string(forKey: Key.printerName) ?? ""
         hasSeenWelcome = defaults.bool(forKey: Key.hasSeenWelcome)
     }
@@ -68,6 +84,8 @@ final class AppSettings {
         reverseSide2 = false
         side2TopsUp = false
         pageOneOnTop = true
-        showPrintDialog = true
+        reloadMark = true
+        batchSheets = 20
+        showPrintDialog = false
     }
 }

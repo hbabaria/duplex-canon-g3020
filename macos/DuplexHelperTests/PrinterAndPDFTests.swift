@@ -81,6 +81,17 @@ final class SidePDFBuilderTests: XCTestCase {
         XCTAssertEqual(withoutBlank.pageCount, 2)
     }
 
+    func testReloadMarkKeepsPagesAndSkipsBlanks() throws {
+        let document = try TestDocument.make()
+        let plan = DuplexPlan(pageCount: 3, pageOneOnTop: true)
+        let marked = SidePDFBuilder.build(from: document, slots: plan.firstRun, reloadMark: true)
+        XCTAssertEqual(marked.pageCount, 2)
+        let size = try XCTUnwrap(marked.page(at: 1)).bounds(for: .mediaBox).size
+        XCTAssertEqual(size.width, PDFRendering.a4.width, accuracy: 0.5)
+        XCTAssertEqual(size.height, PDFRendering.a4.height, accuracy: 0.5)
+        XCTAssertTrue(marked.page(at: 1)?.string?.contains("Sheet A, back") ?? false, "page text survives")
+    }
+
     func testPlainTextBecomesA4PDF() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("duplex-test-\(UUID()).txt")
         try String(repeating: "Hello, two-sided world.\n", count: 200).write(to: url, atomically: true, encoding: .utf8)

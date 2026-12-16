@@ -236,7 +236,9 @@ All settings are remembered.
 - **Finish with page 1 on top** (Mac only, on): prints the even pages first and the odd pages last, so the finished stack is in order with page 1 on top and no sheets need turning. Turn off to print the odd pages first. While it's on, an odd page count always gets a blank back.
 - **Reverse the order of side 2** (off).
 - **Load side 2 with the tops pointing up** (off). The flip instructions and animation change to match.
-- **Show the print dialog** (on).
+- **Print a reload arrow** (Mac only, on): a small grey arrow in the top-left corner of the pages printed in step 1, pointing at the top edge. Before step 3, peek at the back of the stack to check the arrows point the way the instructions say.
+- **Print long documents in batches of** (Mac only, 20 sheets): a paper jam then only spoils one batch. The last batch is printed first; put each finished batch face up on top of the pile, and the whole document ends up in order with page 1 on top.
+- **Show the print dialog** (on for Windows, off for Mac). When off, each side goes straight to the selected printer.
 
 The printer you pick is remembered. Otherwise the app selects any printer whose name contains G3020 (or another G30x0), and if there is none, the system default.
 

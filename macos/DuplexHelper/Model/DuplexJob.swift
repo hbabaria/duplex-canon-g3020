@@ -67,11 +67,61 @@ final class DuplexJob {
         return files.count == 1 ? base : "\(base) and \(files.count - 1) more"
     }
 
+    /// The plan for the whole document (for the summary and sheet map).
     func plan(for settings: AppSettings) -> DuplexPlan {
         DuplexPlan(pageCount: pageCount,
                    addBlankBack: settings.addBlankBack,
                    reverseSide2: settings.reverseSide2,
                    pageOneOnTop: settings.pageOneOnTop)
+    }
+
+    // MARK: - Batches
+
+    /// How many batches have been finished so far (0 at the start).
+    private(set) var batchesDone = 0
+
+    func batchCount(settings: AppSettings) -> Int {
+        BatchPlanner(sheetCount: plan(for: settings).sheetCount,
+                     batchSheets: settings.batchSheets,
+                     lastFirst: settings.pageOneOnTop).batchCount
+    }
+
+    /// The batch being printed now, numbered from 0 in document order.
+    func currentBatch(settings: AppSettings) -> Int {
+        BatchPlanner(sheetCount: plan(for: settings).sheetCount,
+                     batchSheets: settings.batchSheets,
+                     lastFirst: settings.pageOneOnTop).batch(atTurn: batchesDone)
+    }
+
+    /// The plan for the batch being printed now (the whole document when
+    /// there's only one batch). Its page numbers are the document's.
+    func batchPlan(for settings: AppSettings) -> DuplexPlan {
+        let whole = plan(for: settings)
+        let planner = BatchPlanner(sheetCount: whole.sheetCount,
+                                   batchSheets: settings.batchSheets,
+                                   lastFirst: settings.pageOneOnTop)
+        guard planner.batchCount > 1 else { return whole }
+        let pages = planner.pages(ofBatch: planner.batch(atTurn: batchesDone), pageCount: whole.pageCount)
+        return DuplexPlan(pageCount: pages.count,
+                          addBlankBack: settings.addBlankBack,
+                          reverseSide2: settings.reverseSide2,
+                          pageOneOnTop: settings.pageOneOnTop,
+                          firstPage: pages.lowerBound)
+    }
+
+    func hasMoreBatches(settings: AppSettings) -> Bool {
+        batchesDone + 1 < batchCount(settings: settings)
+    }
+
+    func startNextBatch(settings: AppSettings) {
+        guard hasMoreBatches(settings: settings) else { return }
+        batchesDone += 1
+        step = .side1
+    }
+
+    func restart() {
+        batchesDone = 0
+        step = .side1
     }
 
     // MARK: - Files
@@ -155,7 +205,7 @@ final class DuplexJob {
         }
         thumbnailCache.removeAll()
         revision += 1
-        step = .side1
+        restart()
     }
 
     // MARK: - Thumbnails
@@ -172,10 +222,11 @@ final class DuplexJob {
 
     func sideDocument(_ side: PrintSide, settings: AppSettings) -> PDFDocument? {
         guard let document, hasDocument else { return nil }
-        let plan = plan(for: settings)
+        let plan = batchPlan(for: settings)
         switch side {
         case .one:
-            return SidePDFBuilder.build(from: document, slots: plan.firstRun)
+            return SidePDFBuilder.build(from: document, slots: plan.firstRun,
+                                        reloadMark: settings.reloadMark && plan.needsSecondSide)
         case .two:
             guard plan.needsSecondSide else { return nil }
             return SidePDFBuilder.build(from: document, slots: plan.secondRun)
@@ -189,14 +240,16 @@ final class DuplexJob {
             alert = .noPrinter
             return
         }
+        let batches = batchCount(settings: settings)
+        let batchName = batches > 1 ? " – batch \(batchesDone + 1) of \(batches)" : ""
         let result = PrintService.print(pdf,
                                         printerName: printerName,
                                         showDialog: settings.showPrintDialog,
-                                        jobTitle: "\(jobName) – side \(side.number)")
+                                        jobTitle: "\(jobName)\(batchName) – side \(side.number)")
         switch result {
         case .printed:
             switch side {
-            case .one: step = plan(for: settings).needsSecondSide ? .flip : .done
+            case .one: step = batchPlan(for: settings).needsSecondSide ? .flip : .done
             case .two: step = .done
             }
         case .cancelled:
@@ -219,7 +272,7 @@ final class DuplexJob {
         panel.allowedContentTypes = [.pdf]
         panel.canCreateDirectories = true
         panel.nameFieldStringValue = "\(jobName) – side \(side.number).pdf"
-        let plan = plan(for: settings)
+        let plan = batchPlan(for: settings)
         let odd = "the odd pages (1, 3, 5 …)"
         let even = "the even pages (2, 4, 6 …)"
         panel.message = "Step \(side == .one ? 1 : 3): "

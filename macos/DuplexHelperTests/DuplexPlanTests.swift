@@ -228,6 +228,58 @@ final class DuplexPlanTests: XCTestCase {
         }
     }
 
+    // MARK: - Batches
+
+    func testShortJobIsOneBatch() {
+        let planner = BatchPlanner(sheetCount: 20, batchSheets: 20, lastFirst: true)
+        XCTAssertEqual(planner.batchCount, 1)
+        XCTAssertEqual(planner.pages(ofBatch: 0, pageCount: 40), 1...40)
+        XCTAssertEqual(BatchPlanner(sheetCount: 99, batchSheets: 0, lastFirst: true).batchCount, 1)
+    }
+
+    func testLongJobIsSplitAndPrintedLastBatchFirst() {
+        // 45 pages = 23 sheets, in batches of 10 sheets: pages 1–20, 21–40, 41–45.
+        let planner = BatchPlanner(sheetCount: 23, batchSheets: 10, lastFirst: true)
+        XCTAssertEqual(planner.batchCount, 3)
+        XCTAssertEqual((0..<3).map { planner.batch(atTurn: $0) }, [2, 1, 0])
+        XCTAssertEqual(planner.pages(ofBatch: 0, pageCount: 45), 1...20)
+        XCTAssertEqual(planner.pages(ofBatch: 1, pageCount: 45), 21...40)
+        XCTAssertEqual(planner.pages(ofBatch: 2, pageCount: 45), 41...45)
+
+        let forwards = BatchPlanner(sheetCount: 23, batchSheets: 10, lastFirst: false)
+        XCTAssertEqual((0..<3).map { forwards.batch(atTurn: $0) }, [0, 1, 2])
+    }
+
+    func testBatchPlanUsesDocumentPageNumbers() {
+        let plan = DuplexPlan(pageCount: 5, pageOneOnTop: true, firstPage: 41)
+        XCTAssertEqual(plan.lastPage, 45)
+        XCTAssertEqual(plan.firstRun, [.blank, .page(44), .page(42)])
+        XCTAssertEqual(plan.secondRun, [.page(45), .page(43), .page(41)])
+        XCTAssertEqual(plan.sheets.first, SheetLayout(number: 21, front: 41, back: .page(42)))
+        XCTAssertEqual(plan.sheets.last, SheetLayout(number: 23, front: 45, back: .blank))
+    }
+
+    /// Printing every batch, in turn, prints every page of the document exactly once.
+    func testBatchesCoverTheDocument() {
+        for count in 1...90 {
+            for size in [0, 10, 20] {
+                let sheets = (count + 1) / 2
+                let planner = BatchPlanner(sheetCount: sheets, batchSheets: size, lastFirst: true)
+                var printed: [Int] = []
+                for turn in 0..<planner.batchCount {
+                    let pages = planner.pages(ofBatch: planner.batch(atTurn: turn), pageCount: count)
+                    XCTAssertEqual(pages.lowerBound % 2, 1, "batches start on a front")
+                    let plan = DuplexPlan(pageCount: pages.count, pageOneOnTop: true, firstPage: pages.lowerBound)
+                    printed += (plan.firstRun + plan.secondRun).compactMap { slot -> Int? in
+                        if case .page(let n) = slot { return n }
+                        return nil
+                    }
+                }
+                XCTAssertEqual(printed.sorted(), Array(1...count), "pages \(count), batches of \(size)")
+            }
+        }
+    }
+
     func testDescribe() {
         XCTAssertEqual(DuplexPlan.describe([1, 3, 5]), "1, 3, 5")
         XCTAssertEqual(DuplexPlan.describe([1, 3, 5, 7, 9, 11, 13]), "1, 3, 5 … 13")

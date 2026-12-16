@@ -192,6 +192,11 @@ struct DocumentPanel: View {
             Button("How to check the test print") { showTestPrint = true }
                 .buttonStyle(.link)
         }
+        let batches = job.batchCount(settings: settings)
+        if batches > 1 {
+            NoteView(systemImage: "square.stack.3d.up.fill", color: Brand.blue,
+                     text: "Long document: printed in \(batches) batches of up to \(settings.batchSheets) sheets, so a paper jam only spoils one batch. You can change this in Settings.")
+        }
         if plan.pageCount == 1 {
             NoteView(systemImage: "info.circle.fill", color: Brand.blue,
                      text: "This document has only one page, so there's no side 2. Just print side 1.")
