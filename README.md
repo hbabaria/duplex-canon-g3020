@@ -1,20 +1,19 @@
 # Duplex Helper
 
-Two-sided printing for the Canon PIXMA G3020, or any printer without automatic duplex, on **Mac**, **Windows** and **iPad**.
+Two-sided printing for the Canon PIXMA G3020, or any printer without automatic duplex, on **Mac** and **Windows**.
 
 It prints the odd pages, shows you how to turn the stack over, then prints the even pages on the backs.
 
-| | Mac | Windows | iPad |
-| --- | --- | --- | --- |
-| Needs | macOS 14 Sonoma or later | Windows 10 (1809) or Windows 11 | iPadOS 17 or later, and a Mac to install it from |
-| Built with | SwiftUI, PDFKit, AppKit | WPF, .NET 10, Windows' built-in PDF engine | SwiftUI, PDFKit, UIKit, AirPrint |
-| Code | [`macos/`](macos) | [`windows/`](windows) | [`ipados/`](ipados) |
+| | Mac | Windows |
+| --- | --- | --- |
+| Needs | macOS 14 Sonoma or later | Windows 10 (1809) or Windows 11 |
+| Built with | SwiftUI, PDFKit, AppKit | WPF, .NET 10, Windows' built-in PDF engine |
+| Code | [`macos/`](macos) | [`windows/`](windows) |
 
-No version uses third-party code or connects to the internet (except to your printer).
+Neither version uses third-party code or connects to the internet.
 
 - [Install on Mac](#install-on-mac)
 - [Install on Windows](#install-on-windows)
-- [Install on iPad](#install-on-ipad)
 - [Using it](#using-it)
 - [First run: the test print](#first-run-the-test-print)
 - [Settings](#settings)
@@ -192,66 +191,9 @@ If you used option A, just delete **DuplexHelper.exe**. Settings are kept in `%A
 
 ---
 
-## Install on iPad
-
-Apps that aren't in the App Store have to be installed on an iPad from a Mac with Xcode. You need:
-
-- a Mac with **Xcode** (see [Install on Mac](#1-install-xcode-one-time-only), step 1)
-- an iPad with **iPadOS 17** or later, and a cable to connect it to the Mac
-- an **Apple Account** (the free one you use for the App Store is enough)
-
-### 1. Get the code
-
-In **Terminal** on the Mac:
-
-```bash
-git clone https://github.com/hbabaria/duplex-canon-g3020.git
-```
-
-```bash
-open duplex-canon-g3020/ipados/DuplexHelper.xcodeproj
-```
-
-If you already cloned it for the Mac version, run `git pull` in the `duplex-canon-g3020` folder instead, then open `ipados/DuplexHelper.xcodeproj`.
-
-### 2. Sign in to Xcode (one time only)
-
-1. In Xcode, choose **Xcode › Settings… › Accounts**, click **+**, and sign in with your Apple Account.
-2. In the left column of the project window, click **DuplexHelper** (the blue icon at the top), then the **DuplexHelper** target, then **Signing & Capabilities**.
-3. Next to **Team**, choose your name (it says *Personal Team*).
-4. If Xcode says the bundle identifier isn't available, change **Bundle Identifier** to something of your own, such as `com.yourname.duplexhelper`.
-
-### 3. Prepare the iPad (one time only)
-
-1. Connect the iPad to the Mac with the cable. Unlock it and tap **Trust**.
-2. On the iPad, open **Settings › Privacy & Security › Developer Mode**, turn it on and let the iPad restart. (The option only appears after the iPad has been connected to Xcode.)
-
-### 4. Install
-
-1. In the bar at the top of the Xcode window, click the device name and choose your iPad.
-2. Press **⌘R** (or the ▶ button). Xcode builds the app and installs it. The first time takes a few minutes.
-3. The first time it opens, the iPad says the developer isn't trusted. Go to **Settings › General › VPN & Device Management**, tap your Apple Account, and tap **Trust**.
-
-Duplex Helper is now on the Home Screen. You can disconnect the cable.
-
-**With a free Apple Account the app stops opening after 7 days.** Connect the iPad and press **⌘R** again to renew it; your settings are kept. A paid [Apple Developer Program](https://developer.apple.com/programs/) membership makes it last a year and lets you share it with others through TestFlight.
-
-### How the iPad version differs
-
-- **Printer:** iPadOS prints with AirPrint, so the Canon G3020 must be on the same Wi-Fi as the iPad. iPadOS doesn't let apps list printers, so pick your printer once, with the printer button at the top or in the print options. Duplex Helper remembers it and checks it is switched on.
-- **Print options:** with **Show print options** off, each side goes straight to the remembered printer. iPadOS doesn't let apps choose the paper type, so the printer uses its own setting (plain paper unless you've changed it).
-- **Adding files:** tap **Choose Files**, drag files in from Files, Mail or Photos in Split View, or use **Share › Duplex Helper** in another app.
-- **Word, Excel, PowerPoint, Pages, Numbers and Keynote** files are laid out by iPadOS's built-in viewer, which can differ a little from the original. For an exact copy, export the file as a PDF first. ODT files aren't supported.
-
-### Update or uninstall on iPad
-
-To update, run `git pull` in the `duplex-canon-g3020` folder, open the project and press **⌘R** with the iPad connected. To uninstall, touch and hold the app icon and choose **Remove App**.
-
----
-
 ## Using it
 
-1. **Add a document.** Drop files on the window or click **Choose Files…** (on iPad, tap **Choose Files** or drag files in). Several files are combined into one job, in the order you add them. You can reorder or remove them.
+1. **Add a document.** Drop files on the window or click **Choose Files…**. Several files are combined into one job, in the order you add them. You can reorder or remove them.
 2. **Check the sheet map.** Each card is one sheet of paper: the front (blue) and the back (yellow).
 3. **Step 1: Print side 1.** Put plain A4 paper in the rear tray, print side facing you. The odd pages (1, 3, 5 …) are printed.
 4. **Step 2: Flip the stack.** Follow the animation and instructions, then click **The stack is loaded**.
@@ -262,16 +204,14 @@ Printing uses actual size (no scaling), portrait, A4 plain paper. You can turn t
 
 ### File types
 
-| | Mac | Windows | iPad |
-| --- | --- | --- | --- |
-| PDF | ✓ | ✓ | ✓ |
-| Pictures: JPEG, PNG, TIFF, GIF | ✓ | ✓ | ✓ |
-| Pictures: HEIC, WebP | ✓ | ✓ with the free Microsoft Store image extensions | ✓ |
-| Plain text, RTF | ✓ | ✓ | ✓ |
-| Word (.doc, .docx), HTML | ✓ | with Microsoft Word or LibreOffice | ✓ (approximate layout) |
-| ODT | ✓ | with Microsoft Word or LibreOffice | ✗ |
-| Excel, PowerPoint | with LibreOffice | with Microsoft Office or LibreOffice | ✓ (approximate layout) |
-| Pages, Numbers, Keynote | ✗ (export as PDF) | ✗ (export as PDF) | ✓ (approximate layout) |
+| | Mac | Windows |
+| --- | --- | --- |
+| PDF | ✓ | ✓ |
+| Pictures: JPEG, PNG, TIFF, GIF | ✓ | ✓ |
+| Pictures: HEIC, WebP | ✓ | ✓ with the free Microsoft Store image extensions |
+| Plain text, RTF | ✓ | ✓ |
+| Word (.doc, .docx), ODT, HTML | ✓ | with Microsoft Word or LibreOffice |
+| Excel, PowerPoint and others | with LibreOffice | with Microsoft Office or LibreOffice |
 
 Text documents are laid out on A4 with 2 cm margins. Pictures go one per page, centred, and are turned sideways if they are wider than tall. Password-protected PDFs ask for the password.
 
@@ -295,9 +235,9 @@ All settings are remembered.
 - **Add a blank back for an odd page count** (on): the last sheet goes through again, so the whole stack comes out together. When off, you take the last sheet out before side 2.
 - **Reverse the order of side 2** (off).
 - **Load side 2 with the tops pointing up** (off). The flip instructions and animation change to match.
-- **Show the print dialog** (on). On iPad this is **Show print options**.
+- **Show the print dialog** (on).
 
-The printer you pick is remembered. Otherwise the Mac and Windows versions select any printer whose name contains G3020 (or another G30x0), and if there is none, the system default. The iPad version asks you to pick the printer the first time.
+The printer you pick is remembered. Otherwise the app selects any printer whose name contains G3020 (or another G30x0), and if there is none, the system default.
 
 ## For developers
 
@@ -306,14 +246,6 @@ The printer you pick is remembered. Otherwise the Mac and Windows versions selec
 ```bash
 xcodebuild test -project DuplexHelper.xcodeproj -scheme DuplexHelper -destination 'platform=macOS'
 ```
-
-**iPad:** open `ipados/DuplexHelper.xcodeproj`. It shares the page-ordering code, drawings and unit tests with the Mac version (they live in `macos/`). To run the tests on a simulator, in the `ipados` folder:
-
-```bash
-xcodebuild test -project DuplexHelper.xcodeproj -scheme DuplexHelper -destination 'platform=iOS Simulator,name=iPad Air 11-inch (M3)'
-```
-
-Use any iPad simulator listed by `xcrun simctl list devices`.
 
 **Windows:** open `windows/DuplexHelper.sln` in Visual Studio 2022 or later (with the ".NET desktop development" workload), or use the command line, in the `windows` folder:
 
@@ -327,7 +259,7 @@ dotnet run --project src\DuplexHelper
 
 The page-ordering logic and its unit tests are in `windows/src/DuplexHelper.Core`, which also builds and tests on macOS and Linux.
 
-Every push builds and tests all three versions on GitHub Actions. Pushing a tag such as `v1.0.0` also publishes a release with the Windows download.
+Every push to `main` builds and tests both versions on GitHub Actions. Pushing a tag such as `v1.0.0` also publishes a release with the Windows download.
 
 ### Layout
 
@@ -335,12 +267,10 @@ Every push builds and tests all three versions on GitHub Actions. Pushing a tag 
 macos/
   DuplexHelper/          Swift app: App, Model, Services, Views, Assets
   DuplexHelperTests/     Unit tests
-ipados/
-  DuplexHelper/          iPad app (also uses shared files from macos/)
 windows/
   src/DuplexHelper.Core/ Page ordering, printer choice, settings, PDF writer (no Windows code)
   src/DuplexHelper/      WPF app: Documents, Printing, ViewModels, Controls, Views
   tests/                 Unit tests (MSTest)
   install.ps1            Build-and-install script
-.github/workflows/       Builds and tests all three versions
+.github/workflows/       Builds and tests both versions
 ```
